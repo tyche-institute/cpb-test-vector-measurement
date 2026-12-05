@@ -54,4 +54,4 @@ The script, the report and the results are under the Apache License 2.0. The CPB
 
 ## Corrections
 
-- 5 December 2026, 23:55 UTC: added the disclosure above and in the report (section 1), gave the coverage of each implementation instead of "56 vectors across A, B, C, D", and corrected the time the local mirror was last updated (5 December 2026, 18:44 UTC, not 1 December). The first version of the report PDF (sha256 `442c921608c17805d9039eb2f825b3ffacf34b510fbf31ff8b88d5d36d93eac6`) did not have these corrections.
+- 5 December 2026, 23:51 UTC: added the disclosure above and in the report (section 1), gave the coverage of each implementation instead of "56 vectors across A, B, C, D", and corrected the time the local mirror was last updated (5 December 2026, 18:44 UTC, not 1 December). The first version of the report PDF (sha256 `442c921608c17805d9039eb2f825b3ffacf34b510fbf31ff8b88d5d36d93eac6`) did not have these corrections.
