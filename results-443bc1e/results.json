@@ -1,0 +1,795 @@
+{
+ "suites": {
+  "check_vectors": {
+   "rc": 0,
+   "summary": "vectors: 58 pass/exercised, 5 diverged, 1 informative, 28 no-check (skipped), 0 FAILED"
+  },
+  "pytest lib/tests": {
+   "rc": 0,
+   "summary": "328 passed"
+  },
+  "pytest .github": {
+   "rc": 0,
+   "summary": "112 passed"
+  }
+ },
+ "rows": [
+  {
+   "id": "jcs-n-kat-01",
+   "file": "vectors/jcs-n/kats/01-basic.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-02",
+   "file": "vectors/jcs-n/kats/02-null-removed.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-03",
+   "file": "vectors/jcs-n/kats/03-empty-array-removed.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-04",
+   "file": "vectors/jcs-n/kats/04-empty-object-removed.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-05",
+   "file": "vectors/jcs-n/kats/05-absent-field.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-06",
+   "file": "vectors/jcs-n/kats/06-nested-null-bottom-up.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-07",
+   "file": "vectors/jcs-n/kats/07-nested-empty-array-bottom-up.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-08",
+   "file": "vectors/jcs-n/kats/08-exclusion-set.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-09",
+   "file": "vectors/jcs-n/kats/09-exclusion-before-normalization.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-10",
+   "file": "vectors/jcs-n/kats/10-must-fail-float.json",
+   "kind": "jcs-n MUST-FAIL",
+   "expected": "reject",
+   "A": "reject",
+   "B": "reject",
+   "C": null,
+   "agree": true,
+   "note": "float_in_digest_bearing_field"
+  },
+  {
+   "id": "jcs-n-kat-11",
+   "file": "vectors/jcs-n/kats/11-exact-decimal-string.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-12",
+   "file": "vectors/jcs-n/kats/12-nfc-boundary-pass.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-nfc-contrast-01",
+   "file": "vectors/jcs-n/kats/13-nfc-boundary-contrast.json",
+   "kind": "jcs-n MUST-FAIL",
+   "expected": "reject",
+   "A": "reject",
+   "B": null,
+   "C": null,
+   "agree": true,
+   "note": "nfc_normalisation_deviation (B not applicable: contrast record, A checks pinned fields)"
+  },
+  {
+   "id": "jcs-n-kat-14",
+   "file": "vectors/jcs-n/kats/14-nested-array-normalization.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-15",
+   "file": "vectors/jcs-n/kats/15-must-fail-float-in-array.json",
+   "kind": "jcs-n MUST-FAIL",
+   "expected": "reject",
+   "A": "reject",
+   "B": "reject",
+   "C": null,
+   "agree": true,
+   "note": "float_in_digest_bearing_field"
+  },
+  {
+   "id": "jcs-n-kat-16",
+   "file": "vectors/jcs-n/kats/16-must-fail-unsafe-int-in-array.json",
+   "kind": "jcs-n MUST-FAIL",
+   "expected": "reject",
+   "A": "reject",
+   "B": "reject",
+   "C": null,
+   "agree": true,
+   "note": "unsafe_integer_in_digest_bearing_field"
+  },
+  {
+   "id": "jcs-n-kat-17",
+   "file": "vectors/jcs-n/kats/17-must-fail-large-int-in-array.json",
+   "kind": "jcs-n MUST-FAIL",
+   "expected": "reject",
+   "A": "reject",
+   "B": "reject",
+   "C": null,
+   "agree": true,
+   "note": "integer_formatting_divergence"
+  },
+  {
+   "id": "jcs-n-kat-18",
+   "file": "vectors/jcs-n/kats/18-utf16-key-order.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-19",
+   "file": "vectors/jcs-n/kats/19-rfc8785-sorting-example.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-20",
+   "file": "vectors/jcs-n/kats/20-must-fail-identifier-trailing-newline.json",
+   "kind": "jcs-n MUST-FAIL",
+   "expected": "reject",
+   "A": "reject",
+   "B": "reject",
+   "C": null,
+   "agree": true,
+   "note": "representation_mismatch_trailing_newline"
+  },
+  {
+   "id": "jcs-n-kat-21",
+   "file": "vectors/jcs-n/kats/21-must-fail-identifier-surrounding-whitespace.json",
+   "kind": "jcs-n MUST-FAIL",
+   "expected": "reject",
+   "A": "reject",
+   "B": "reject",
+   "C": null,
+   "agree": true,
+   "note": "representation_mismatch_surrounding_whitespace"
+  },
+  {
+   "id": "jcs-n-kat-22",
+   "file": "vectors/jcs-n/kats/22-exclusion-depth-top-level-only.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-23",
+   "file": "vectors/jcs-n/kats/23-esc-control-char-value.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-24",
+   "file": "vectors/jcs-n/kats/24-tab-control-char-value.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-25",
+   "file": "vectors/jcs-n/kats/25-control-char-taxonomy.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-26",
+   "file": "vectors/jcs-n/kats/26-control-key-code-unit-sort.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-esc-uppercase-contrast",
+   "file": "vectors/jcs-n/kats/27-esc-uppercase-contrast.json",
+   "kind": "jcs-n MUST-FAIL",
+   "expected": "reject",
+   "A": "reject",
+   "B": null,
+   "C": null,
+   "agree": true,
+   "note": "string_escape_uppercase_hex (B not applicable: contrast record, A checks pinned fields)"
+  },
+  {
+   "id": "jcs-n-tab-long-form-contrast",
+   "file": "vectors/jcs-n/kats/28-tab-long-form-contrast.json",
+   "kind": "jcs-n MUST-FAIL",
+   "expected": "reject",
+   "A": "reject",
+   "B": null,
+   "C": null,
+   "agree": true,
+   "note": "string_escape_long_form_for_named_char (B not applicable: contrast record, A checks pinned fields)"
+  },
+  {
+   "id": "jcs-n-control-key-escaped-sort-contrast",
+   "file": "vectors/jcs-n/kats/29-control-key-escaped-sort-contrast.json",
+   "kind": "jcs-n MUST-FAIL",
+   "expected": "reject",
+   "A": "reject",
+   "B": null,
+   "C": null,
+   "agree": true,
+   "note": "key_sort_by_escaped_bytes_not_code_units (B not applicable: contrast record, A checks pinned fields)"
+  },
+  {
+   "id": "jcs-n-kat-30",
+   "file": "vectors/jcs-n/kats/30-deep-nesting.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-31",
+   "file": "vectors/jcs-n/kats/31-nested-tool-schema.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-32",
+   "file": "vectors/jcs-n/kats/32-must-fail-exponent.json",
+   "kind": "jcs-n MUST-FAIL",
+   "expected": "reject",
+   "A": "reject",
+   "B": "reject",
+   "C": null,
+   "agree": true,
+   "note": "float_in_digest_bearing_field"
+  },
+  {
+   "id": "jcs-n-kat-33",
+   "file": "vectors/jcs-n/kats/33-large-safe-integer.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-34",
+   "file": "vectors/jcs-n/kats/34-large-payload.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-35",
+   "file": "vectors/jcs-n/kats/35-must-fail-negative-zero.json",
+   "kind": "jcs-n MUST-FAIL",
+   "expected": "reject",
+   "A": "reject",
+   "B": "reject",
+   "C": null,
+   "agree": true,
+   "note": "invalid_wire_number_token"
+  },
+  {
+   "id": "jcs-n-kat-36",
+   "file": "vectors/jcs-n/kats/36-pass-zero.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-37",
+   "file": "vectors/jcs-n/kats/37-must-fail-duplicate-key.json",
+   "kind": "jcs-n MUST-FAIL",
+   "expected": "reject",
+   "A": "reject",
+   "B": "reject",
+   "C": null,
+   "agree": true,
+   "note": "duplicate_key"
+  },
+  {
+   "id": "jcs-n-kat-38",
+   "file": "vectors/jcs-n/kats/38-escaping-control-chars.json",
+   "kind": "jcs-n KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-fail-01",
+   "file": "vectors/jcs/fail/01-duplicate-member-name.json",
+   "kind": "jcs MUST-FAIL",
+   "expected": "reject",
+   "A": "reject",
+   "B": "reject",
+   "C": null,
+   "agree": true,
+   "note": "C on a collapsing parser: accept (parsed input collapsed the duplicate)"
+  },
+  {
+   "id": "jcs-pass-01",
+   "file": "vectors/jcs/pass/01-retain-null-and-empty-members.json",
+   "kind": "jcs KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": "match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "as-transmitted-fail-01",
+   "file": "vectors/as-transmitted/fail/01-textual-hex-substitution.json",
+   "kind": "as-transmitted MUST-FAIL",
+   "expected": "reject",
+   "A": "reject",
+   "B": "reject",
+   "C": "reject",
+   "agree": true,
+   "note": "C column = D (cbor2 Sig_structure rebuild)"
+  },
+  {
+   "id": "as-transmitted-pass-01",
+   "file": "vectors/as-transmitted/pass/01-cose-sign1-to-be-signed.json",
+   "kind": "as-transmitted KAT",
+   "expected": "match",
+   "A": "match",
+   "B": "match",
+   "C": "match",
+   "agree": true,
+   "note": "C column = D (cbor2 Sig_structure rebuild)"
+  },
+  {
+   "id": "cpb-check-conforming-01",
+   "file": "vectors/cpb-check/conforming/01-basic.json",
+   "kind": "cpb-check grammar",
+   "expected": "conforming",
+   "A": null,
+   "B": "conforming",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "cpb-check-conforming-02",
+   "file": "vectors/cpb-check/conforming/02-nested-objects.json",
+   "kind": "cpb-check grammar",
+   "expected": "conforming",
+   "A": null,
+   "B": "conforming",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "cpb-check-conforming-03",
+   "file": "vectors/cpb-check/conforming/03-integer-zero.json",
+   "kind": "cpb-check grammar",
+   "expected": "conforming",
+   "A": null,
+   "B": "conforming",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "cpb-check-nonconforming-01",
+   "file": "vectors/cpb-check/non-conforming/01-null-member.json",
+   "kind": "cpb-check grammar",
+   "expected": "non-conforming",
+   "A": null,
+   "B": "non-conforming",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "cpb-check-nonconforming-02",
+   "file": "vectors/cpb-check/non-conforming/02-empty-object-member.json",
+   "kind": "cpb-check grammar",
+   "expected": "non-conforming",
+   "A": null,
+   "B": "non-conforming",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "cpb-check-nonconforming-03",
+   "file": "vectors/cpb-check/non-conforming/03-empty-array-member.json",
+   "kind": "cpb-check grammar",
+   "expected": "non-conforming",
+   "A": null,
+   "B": "non-conforming",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "cpb-check-nonconforming-04",
+   "file": "vectors/cpb-check/non-conforming/04-null-inside-nested-object.json",
+   "kind": "cpb-check grammar",
+   "expected": "non-conforming",
+   "A": null,
+   "B": "non-conforming",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "cpb-check-nonconforming-05",
+   "file": "vectors/cpb-check/non-conforming/05-null-in-object-inside-array.json",
+   "kind": "cpb-check grammar",
+   "expected": "non-conforming",
+   "A": null,
+   "B": "non-conforming",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "cpb-check-nonconforming-06",
+   "file": "vectors/cpb-check/non-conforming/06-float-number.json",
+   "kind": "cpb-check grammar",
+   "expected": "non-conforming",
+   "A": null,
+   "B": "non-conforming",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "cpb-check-nonconforming-07",
+   "file": "vectors/cpb-check/non-conforming/07-negative-zero.json",
+   "kind": "cpb-check grammar",
+   "expected": "non-conforming",
+   "A": null,
+   "B": "non-conforming",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "cpb-check-nonconforming-08",
+   "file": "vectors/cpb-check/non-conforming/08-exponent-notation.json",
+   "kind": "cpb-check grammar",
+   "expected": "non-conforming",
+   "A": null,
+   "B": "non-conforming",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "cpb-check-nonconforming-09",
+   "file": "vectors/cpb-check/non-conforming/09-duplicate-key.json",
+   "kind": "cpb-check grammar",
+   "expected": "non-conforming",
+   "A": null,
+   "B": "non-conforming",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "cpb-check-nonconforming-10",
+   "file": "vectors/cpb-check/non-conforming/10-duplicate-key-nested.json",
+   "kind": "cpb-check grammar",
+   "expected": "non-conforming",
+   "A": null,
+   "B": "non-conforming",
+   "C": null,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "id": "cpb-check-nonconforming-11",
+   "file": "vectors/cpb-check/non-conforming/11-unsafe-integer.json",
+   "kind": "cpb-check grammar",
+   "expected": "non-conforming",
+   "A": null,
+   "B": "non-conforming",
+   "C": null,
+   "agree": true,
+   "note": ""
+  }
+ ],
+ "counts": {
+  "cross_checked_vectors": 56,
+  "all_implementations_agree_with_pinned": 56,
+  "disagreements": 0,
+  "jcs_n_kat_inputs_live_jcs_differs": 6,
+  "jcs_n_kat_inputs_total": 25,
+  "live_jcs_implementations_disagree": 0
+ },
+ "mutant": "none",
+ "live_jcs_contrast": [
+  {
+   "id": "jcs-n-kat-01",
+   "live_jcs_equals_jcs_n": true,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-02",
+   "live_jcs_equals_jcs_n": false,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-03",
+   "live_jcs_equals_jcs_n": false,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-04",
+   "live_jcs_equals_jcs_n": false,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-05",
+   "live_jcs_equals_jcs_n": true,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-06",
+   "live_jcs_equals_jcs_n": false,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-07",
+   "live_jcs_equals_jcs_n": false,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-08",
+   "live_jcs_equals_jcs_n": true,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-09",
+   "live_jcs_equals_jcs_n": true,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-11",
+   "live_jcs_equals_jcs_n": true,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-12",
+   "live_jcs_equals_jcs_n": true,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-14",
+   "live_jcs_equals_jcs_n": false,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-18",
+   "live_jcs_equals_jcs_n": true,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-19",
+   "live_jcs_equals_jcs_n": true,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-22",
+   "live_jcs_equals_jcs_n": true,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-23",
+   "live_jcs_equals_jcs_n": true,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-24",
+   "live_jcs_equals_jcs_n": true,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-25",
+   "live_jcs_equals_jcs_n": true,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-26",
+   "live_jcs_equals_jcs_n": true,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-30",
+   "live_jcs_equals_jcs_n": true,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-31",
+   "live_jcs_equals_jcs_n": true,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-33",
+   "live_jcs_equals_jcs_n": true,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-34",
+   "live_jcs_equals_jcs_n": true,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-36",
+   "live_jcs_equals_jcs_n": true,
+   "implementations_agree": true,
+   "note": ""
+  },
+  {
+   "id": "jcs-n-kat-38",
+   "live_jcs_equals_jcs_n": true,
+   "implementations_agree": true,
+   "note": ""
+  }
+ ]
+}

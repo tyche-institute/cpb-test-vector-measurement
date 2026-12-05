@@ -1,0 +1,33 @@
+2026-12-05T22:43:46Z
+check_vectors: rc=0 :: vectors: 58 pass/exercised, 5 diverged, 1 informative, 28 no-check (skipped), 0 FAILED
+pytest lib/tests: rc=0 :: 328 passed in 3.97s
+pytest .github: rc=0 :: 112 passed in 1.77s
+cross_checked_vectors: 56
+all_implementations_agree_with_pinned: 56
+disagreements: 0
+jcs_n_kat_inputs_live_jcs_differs: 6
+jcs_n_kat_inputs_total: 25
+live_jcs_implementations_disagree: 0
+rc=0
+--- mutant no-normalize
+check_vectors: rc=0 :: vectors: 58 pass/exercised, 5 diverged, 1 informative, 28 no-check (skipped), 0 FAILED
+pytest lib/tests: rc=0 :: 328 passed in 4.15s
+pytest .github: rc=0 :: 112 passed in 1.62s
+cross_checked_vectors: 56
+all_implementations_agree_with_pinned: 50
+disagreements: 6
+jcs_n_kat_inputs_live_jcs_differs: 6
+jcs_n_kat_inputs_total: 25
+live_jcs_implementations_disagree: 0
+rc=1
+--- mutant collapse-duplicates
+check_vectors: rc=0 :: vectors: 58 pass/exercised, 5 diverged, 1 informative, 28 no-check (skipped), 0 FAILED
+pytest lib/tests: rc=0 :: 328 passed in 4.05s
+pytest .github: rc=0 :: 112 passed in 1.33s
+cross_checked_vectors: 56
+all_implementations_agree_with_pinned: 52
+disagreements: 4
+jcs_n_kat_inputs_live_jcs_differs: 6
+jcs_n_kat_inputs_total: 25
+live_jcs_implementations_disagree: 0
+rc=1
