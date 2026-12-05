@@ -6,10 +6,12 @@ It is a research measurement. It is not a certification, a conformity assessment
 
 Prepared at Tyche Institute, Tallinn, Estonia. Contact: Anton Sokolov, ORCID [0000-0003-2452-7096](https://orcid.org/0000-0003-2452-7096).
 
+**Disclosure.** Anton Sokolov of Tyche Institute is a co-author of the CPB Internet-Draft and a contributor to the repository under test, including the checker A and the library B named below. This is a measurement by a party to the work under test, not an independent assessment; only C and D are written by others.
+
 ## What it found
 
 - The repository's own checker: 58 vectors pass, 5 diverged, 1 informative, 28 without a check, 0 failed. The two test suites: 328 and 112 tests passed.
-- Cross-check: 56 of 56 vectors gave the pinned values in every implementation that applies, with 0 disagreements. Two deliberately broken variants of the reference library are caught (6 and 4 disagreements), so the cross-check can fail.
+- Cross-check: all 56 vectors gave their pinned values, with 0 disagreements. A ran 42 of them, B 52, C 1 (plain `jcs`) and D 2 (`as-transmitted`); 38 vectors ran in two or more implementations, 18 in one only. Two deliberately broken variants of the reference library are caught (6 and 4 disagreements), so the cross-check can fail.
 - Moving from the withdrawn `jcs-n` to live `jcs` changes the content address for 6 of the 25 known-answer inputs.
 - A JSON parser that drops duplicate members, placed in front of an RFC 8785 serializer, accepts an input the specification says must fail. The rejection has to happen on the raw text.
 
@@ -49,3 +51,7 @@ python3 -I -B run_sample_report.py --cpb CPB --vendor VENDOR --out OUT
 ## Licence
 
 The script, the report and the results are under the Apache License 2.0. The CPB test vectors are not copied here; they stay in their repository under its BSD-3-Clause licence.
+
+## Corrections
+
+- 5 December 2026, 23:55 UTC: added the disclosure above and in the report (section 1), gave the coverage of each implementation instead of "56 vectors across A, B, C, D", and corrected the time the local mirror was last updated (5 December 2026, 18:44 UTC, not 1 December). The first version of the report PDF (sha256 `442c921608c17805d9039eb2f825b3ffacf34b510fbf31ff8b88d5d36d93eac6`) did not have these corrections.

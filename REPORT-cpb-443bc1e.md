@@ -7,7 +7,7 @@ This is a research measurement. It is not a certification, a conformity assessme
 ## 1. What was measured
 
 - **Specification.** Canonical Payload Binding (CPB), the Internet-Draft series `draft-mih-sokolov-scitt-payload-binding` for SCITT (Supply Chain Integrity, Transparency and Trust, an IETF working group). The repository holds the posted revisions `-00` to `-06` (`spec/README.md`: `-06` posted 25 October 2026); the top-level README links `-03`, and the reference library README cites `-03` for its mechanisms. The vectors carry their own `spec_ref` per file (from `-00` to `-03`).
-- **Test vectors and code.** Repository `action-state-group/scitt-payload-binding`, commit `443bc1ea7021a75f21dade54a3c65d7244998966` (3 December 2026, "ci: move pull_request_target workflows to pull_request"), BSD-3-Clause. Taken from the local mirror's `origin/main` (last fetch 1 December 2026 13:07 CET); the GitHub API was not consulted.
+- **Test vectors and code.** Repository `action-state-group/scitt-payload-binding`, commit `443bc1ea7021a75f21dade54a3c65d7244998966` (3 December 2026, "ci: move pull_request_target workflows to pull_request"), BSD-3-Clause. Taken from the local mirror's `origin/main`, last updated by a fetch on 5 December 2026 at 18:44 UTC. The GitHub API was not consulted during the measurement; afterwards, at 23:25 UTC the same day, GitHub showed this commit in the public repository.
 - **Implementations compared.**
   - **A** — `.github/check_vectors.py`, the repository's stand-alone checker (Python standard library only).
   - **B** — `lib/cpb`, the repository's reference library, version 0.2.0, driven through its raw-JSON entry points (`canonical_digest_json`, `canonical_digest`, `cpb.check.check`), so duplicate members and number tokens reach it unchanged.
@@ -17,6 +17,8 @@ This is a research measurement. It is not a certification, a conformity assessme
 
 A and B live in the same repository and share authors; they were written as separate code paths (A carries its own JCS and normalization code). C and D are maintained by others. No vendor product was tested.
 
+**Disclosure.** This measurement was made at Tyche Institute. Anton Sokolov of Tyche Institute is a co-author of the CPB Internet-Draft and a contributor to the repository under test, including A and B. This is a measurement by a party to the work under test, not an independent assessment; only C and D are written by others.
+
 ## 2. Results
 
 | Run | Result |
@@ -24,7 +26,7 @@ A and B live in the same repository and share authors; they were written as sepa
 | Repository vector checker A, `vectors/` | 58 pass/exercised, 5 diverged, 1 informative, 28 no-check, **0 failed** (exit 0) |
 | Reference library tests, `lib/tests` | **328 passed** |
 | Checker self-tests, `.github` | **112 passed** |
-| Cross-check of 56 vectors across A, B, C, D | **56 of 56 agree with the pinned values; 0 disagreements** |
+| 56 vectors compared with their pinned values: A on 42, B on 52, C on 1 (plain `jcs`), D on 2 (`as-transmitted`); 38 vectors in two or more implementations, 18 in one only (14 grammar vectors in B, 4 contrast records in A) | **56 of 56 agree with the pinned values; 0 disagreements** |
 | Mutation probe 1: B without absent-field normalization | 6 disagreements (jcs-n KATs 02, 03, 04, 06, 07, 14), exit 1 |
 | Mutation probe 2: B with a duplicate-collapsing parser | 4 disagreements (jcs-n-kat-37, jcs-fail-01, cpb-check 09 and 10), exit 1 |
 
@@ -44,8 +46,8 @@ Per-vector rows: `results-443bc1e/results.md`; machine-readable: `results-443bc1
 ## 4. Limits
 
 - The two implementations in the repository share authors, so agreement between A and B is weaker evidence than agreement between unrelated teams. C covers plain jcs only; D covers the 2 `as-transmitted` vectors only.
-- The number of vectors is small (56 cross-checked). Passing them does not show that an implementation is free of defects.
-- The mirror may lag GitHub: it was last fetched on 1 December 2026.
+- The number of vectors is small (56 compared with pinned values, 38 of them in two or more implementations). Passing them does not show that an implementation is free of defects.
+- The mirror may lag GitHub: it was last updated on 5 December 2026 at 18:44 UTC, and the branch head on GitHub was not compared.
 
 ## 5. Reproduce
 
