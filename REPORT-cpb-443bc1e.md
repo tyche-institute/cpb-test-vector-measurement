@@ -26,7 +26,7 @@ A and B live in the same repository and share authors; they were written as sepa
 | Repository vector checker A, `vectors/` | 58 pass/exercised, 5 diverged, 1 informative, 28 no-check, **0 failed** (exit 0) |
 | Reference library tests, `lib/tests` | **328 passed** |
 | Checker self-tests, `.github` | **112 passed** |
-| 56 vectors compared with their pinned values: A on 42, B on 52, C on 1 (plain `jcs`), D on 2 (`as-transmitted`); 38 vectors in two or more implementations, 18 in one only (14 grammar vectors in B, 4 contrast records in A) | **56 of 56 agree with the pinned values; 0 disagreements** |
+| 56 vectors compared with their pinned values: 35 in A and B; 3 in three implementations (the `jcs` KAT in A, B and C; the 2 `as-transmitted` vectors in A, B and D); 18 in one only (4 jcs-n contrast records in A, 14 grammar vectors in B); none in all four | **56 of 56 agree with the pinned values; 0 disagreements** |
 | Mutation probe 1: B without absent-field normalization | 6 disagreements (jcs-n KATs 02, 03, 04, 06, 07, 14), exit 1 |
 | Mutation probe 2: B with a duplicate-collapsing parser | 4 disagreements (jcs-n-kat-37, jcs-fail-01, cpb-check 09 and 10), exit 1 |
 
@@ -38,7 +38,7 @@ Per-vector rows: `results-443bc1e/results.md`; machine-readable: `results-443bc1
 
 ## 3. Findings
 
-1. **The pinned values reproduce in every implementation that applies.** 25 jcs-n known-answer tests (KATs) match in A and B; 13 jcs-n MUST-FAIL vectors are rejected by A, and the 9 of them that carry an input are also rejected by B (the other 4 are contrast records whose pinned fields A checks); the `jcs` pair and the `as-transmitted` pair agree in A, B and C or D.
+1. **The pinned values reproduce in every implementation that applies.** 25 jcs-n known-answer tests (KATs) match in A and B; 13 jcs-n MUST-FAIL vectors are rejected by A, and the 9 of them that carry an input are also rejected by B (the other 4 are contrast records whose pinned fields A checks); the `jcs` KAT agrees in A, B and C; the `jcs` MUST-FAIL vector is rejected by A and B (C does not apply to it, see finding 3); and the `as-transmitted` pair agrees in A, B and D.
 2. **Moving from the withdrawn jcs-n to live jcs changes the content address for 6 of the 25 KAT inputs** (KATs 02, 03, 04, 06, 07, 14): the inputs that carry null, empty-array or empty-object members, which jcs-n removes and RFC 8785 keeps. For the other 19 inputs the two digests are equal. A, B and C produce the same live-jcs bytes for all 25. A record digested under jcs-n before the 18 August 2026 withdrawal therefore cannot be re-verified by recomputing under jcs when it carried such members; this is consistent with the library README, which keeps jcs-n for historical evaluation only.
 3. **A collapsing JSON parser in front of an RFC 8785 serializer accepts a MUST-FAIL input.** For `jcs-fail-01` (`{"a":1,"a":2}`), C applied to the output of Python's `json.loads` returns a canonical form, because the duplicate was lost before serialization. A and B reject the raw text. The rejection must happen at the raw-text layer; a serializer alone cannot see it.
 4. **Coverage gaps of the vector runner.** Checker A does not exercise 23 vector files beyond its 5 "diverged" ones: the 14 `cpb-check` grammar vectors, 4 `registry` files, 2 `jcs-n/derived-id`, 2 `typed-refs/pass` and 1 `profile-independence/pass`. This measurement adds the 14 grammar vectors through B (14 of 14 verdicts and violation paths as expected). Whether the remaining 9 are exercised in the pytest suites was not checked file by file.
@@ -46,7 +46,7 @@ Per-vector rows: `results-443bc1e/results.md`; machine-readable: `results-443bc1
 ## 4. Limits
 
 - The two implementations in the repository share authors, so agreement between A and B is weaker evidence than agreement between unrelated teams. C covers plain jcs only; D covers the 2 `as-transmitted` vectors only.
-- The number of vectors is small (56 compared with pinned values, 38 of them in two or more implementations). Passing them does not show that an implementation is free of defects.
+- The number of vectors is small: 56 compared with pinned values, 35 of them in A and B, 3 in three implementations, 18 in one only, none in all four. Passing them does not show that an implementation is free of defects.
 - The mirror may lag GitHub: it was last updated on 5 December 2026 at 18:44 UTC, and the branch head on GitHub was not compared.
 
 ## 5. Reproduce
